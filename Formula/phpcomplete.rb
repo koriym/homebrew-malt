@@ -19,6 +19,7 @@ class Phpcomplete < Formula
   depends_on "shivammathur/php/php@8.3"
   depends_on "shivammathur/php/php@8.4"
   depends_on "shivammathur/php/php@8.5"
+  depends_on "shivammathur/php/php@8.6"
 
   # See full list here: https://github.com/shivammathur/homebrew-extensions
   depends_on "shivammathur/extensions/xdebug@5.6"
@@ -33,6 +34,7 @@ class Phpcomplete < Formula
   depends_on "shivammathur/extensions/xdebug@8.3"
   depends_on "shivammathur/extensions/xdebug@8.4"
   depends_on "shivammathur/extensions/xdebug@8.5"
+  depends_on "shivammathur/extensions/xdebug@8.6"
 
   def install
     (prefix/"INSTALLED").write "phpcomplete installation successful"
@@ -57,6 +59,7 @@ class Phpcomplete < Formula
      alias sphp83='export PATH="/opt/homebrew/opt/php@8.3/bin:$PATH" && echo "Switched to PHP 8.3"'
      alias sphp84='export PATH="/opt/homebrew/opt/php@8.4/bin:$PATH" && echo "Switched to PHP 8.4"'
      alias sphp85='export PATH="/opt/homebrew/opt/php@8.5/bin:$PATH" && echo "Switched to PHP 8.5"'
+     alias sphp86='export PATH="/opt/homebrew/opt/php@8.6/bin:$PATH" && echo "Switched to PHP 8.6"'
 
      # Run specific PHP version directly (without changing PATH)
      alias php56='/opt/homebrew/opt/php@5.6/bin/php'
@@ -71,6 +74,7 @@ class Phpcomplete < Formula
      alias php83='/opt/homebrew/opt/php@8.3/bin/php'
      alias php84='/opt/homebrew/opt/php@8.4/bin/php'
      alias php85='/opt/homebrew/opt/php@8.5/bin/php'
+     alias php86='/opt/homebrew/opt/php@8.6/bin/php'
      ```
 
   2. Usage examples:

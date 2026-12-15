@@ -4,7 +4,7 @@ PHP Complete is a Homebrew formula that allows you to install multiple versions 
 
 ## Features
 
-- Installs multiple PHP versions (`5.6` to `8.5`) using the shivammathur/php tap
+- Installs multiple PHP versions (`5.6` to `8.6`) using the shivammathur/php tap
 - Installs Xdebug for all PHP versions
 - Provides a convenient way to manage PHP extensions and dependencies
 

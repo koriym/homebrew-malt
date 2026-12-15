@@ -63,7 +63,7 @@ brew upgrade malt
 
 ### 関連: phpcomplete
 
-この tap には `phpcomplete` も含まれています。PHP 5.6 から 8.5 までの全バージョンを、それぞれの Xdebug とともに並行してインストールします。
+この tap には `phpcomplete` も含まれています。PHP 5.6 から 8.6 までの全バージョンを、それぞれの Xdebug とともに並行してインストールします。
 
 ```bash
 brew install koriym/malt/phpcomplete
