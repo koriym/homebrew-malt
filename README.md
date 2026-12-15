@@ -35,7 +35,7 @@ brew upgrade malt
 
 ### Related: phpcomplete
 
-This tap also ships `phpcomplete`, which installs every PHP version from 5.6 to 8.5 side by side, with Xdebug for each:
+This tap also ships `phpcomplete`, which installs every PHP version from 5.6 to 8.6 side by side, with Xdebug for each:
 
 ```bash
 brew install koriym/malt/phpcomplete
