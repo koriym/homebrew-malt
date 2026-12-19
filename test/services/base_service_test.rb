@@ -121,6 +121,23 @@ class BaseServiceTest < Minitest::Test
     server&.close
   end
 
+  def test_port_in_use_falls_back_to_connecting_when_ss_is_missing
+    require "socket"
+    empty_bin = Dir.mktmpdir
+    original_path = ENV["PATH"]
+    server = TCPServer.new("127.0.0.1", 0)
+    port = server.addr[1]
+    ENV["PATH"] = empty_bin
+
+    assert Malt::BaseService.port_in_use?(port), "listening port must be reported in use without ss"
+    server.close
+    refute Malt::BaseService.port_in_use?(port), "free port must not be reported in use without ss"
+  ensure
+    ENV["PATH"] = original_path
+    server&.close
+    FileUtils.remove_entry(empty_bin) if empty_bin
+  end
+
   def test_port_in_use_returns_boolean
     result = @service.port_in_use?(99999)
 
