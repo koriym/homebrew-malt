@@ -87,7 +87,7 @@ module Malt
       unless php_extensions.empty?
         puts "PHP extensions:"
         php_dep = dependencies.find { |dep| dep.start_with?("php@") }
-        php_version = php_dep ? php_dep.split('@')[1] : "8.4"
+        php_version = php_dep ? php_dep.split('@')[1] : "8.6"
         formulas = brew_installed_formulas
 
         php_extensions.each do |ext|

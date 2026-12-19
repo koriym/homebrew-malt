@@ -60,8 +60,8 @@ brew install malt
 
 ```text
 Detected these external dependencies from composer.json. Adding to malt.json:
-- PHP 8.4 (port: 9000)
-- MySQL 8.0 (port: 3306)
+- PHP 8.6 (port: 9000)
+- MySQL 8.4 (port: 3306)
 - Redis (port: 6379)
 - Nginx (port: 80)
 - Extensions: xdebug, redis
@@ -74,7 +74,7 @@ Detected these external dependencies from composer.json. Adding to malt.json:
 Ask the user what services they need in natural language. Example interactions:
 
 - "MySQL and Redis are needed" -> generate `malt.json` with MySQL and Redis
-- "Set up a PHP 8.4 environment with Nginx" -> generate accordingly
+- "Set up a PHP 8.6 environment with Nginx" -> generate accordingly
 
 Then present the proposed `malt.json` and confirm with `AskUserQuestion` before proceeding.
 
@@ -113,8 +113,8 @@ All fields are required. Schema: `docs/schema.json`
 {
   "project_name": "myapp",
   "dependencies": [
-    "php@8.4",
-    "mysql@8.0",
+    "php@8.6",
+    "mysql@8.4",
     "composer",
     "redis",
     "nginx",

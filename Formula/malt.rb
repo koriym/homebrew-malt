@@ -5,6 +5,7 @@ class Malt < Formula
   url "file:///dev/null"
 
   depends_on "jq"
+  uses_from_macos "ruby"
 
   def install
     local_path = File.expand_path(File.dirname(__FILE__) + '/..')

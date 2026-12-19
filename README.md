@@ -56,8 +56,8 @@ Edit `malt.json` to define your stack:
 {
   "project_name": "myapp",
   "dependencies": [
-    "php@8.4",
-    "mysql@8.0",
+    "php@8.6",
+    "mysql@8.4",
     "httpd",
     "nginx",
     "redis",

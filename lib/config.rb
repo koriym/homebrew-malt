@@ -27,7 +27,7 @@ module Malt
       if php_dep
         php_dep.split('@')[1]
       else
-        "8.4" # Default value
+        "8.6" # Default value
       end
     end
 
@@ -36,7 +36,7 @@ module Malt
       if mysql_dep
         mysql_dep.split('@')[1]
       else
-        "8.0" # Default value
+        "8.4" # Default value
       end
     end
 

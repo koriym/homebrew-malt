@@ -68,7 +68,7 @@ class ConfigTest < Minitest::Test
     assert_equal "8.3", config.php_version
   end
 
-  def test_php_version_defaults_to_8_4
+  def test_php_version_defaults_to_8_6
     write_config({
       "dependencies" => ["mysql@8.0"],
       "ports" => {}
@@ -76,7 +76,7 @@ class ConfigTest < Minitest::Test
 
     config = Malt::Config.new(@config_path)
 
-    assert_equal "8.4", config.php_version
+    assert_equal "8.6", config.php_version
   end
 
   def test_mysql_version_extracts_from_dependencies
@@ -90,7 +90,7 @@ class ConfigTest < Minitest::Test
     assert_equal "8.1", config.mysql_version
   end
 
-  def test_mysql_version_defaults_to_8_0
+  def test_mysql_version_defaults_to_8_4
     write_config({
       "dependencies" => ["php@8.4"],
       "ports" => {}
@@ -98,7 +98,7 @@ class ConfigTest < Minitest::Test
 
     config = Malt::Config.new(@config_path)
 
-    assert_equal "8.0", config.mysql_version
+    assert_equal "8.4", config.mysql_version
   end
 
   def test_has_service_returns_true_for_configured_service
