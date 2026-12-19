@@ -121,7 +121,7 @@ class BaseServiceTest < Minitest::Test
     server&.close
   end
 
-  def test_port_in_use_falls_back_to_connecting_when_ss_is_missing
+  def test_linux_port_check_falls_back_to_connecting_when_ss_is_missing
     require "socket"
     empty_bin = Dir.mktmpdir
     original_path = ENV["PATH"]
@@ -129,9 +129,9 @@ class BaseServiceTest < Minitest::Test
     port = server.addr[1]
     ENV["PATH"] = empty_bin
 
-    assert Malt::BaseService.port_in_use?(port), "listening port must be reported in use without ss"
+    assert Malt::BaseService.linux_port_in_use?(port), "listening port must be reported in use without ss"
     server.close
-    refute Malt::BaseService.port_in_use?(port), "free port must not be reported in use without ss"
+    refute Malt::BaseService.linux_port_in_use?(port), "free port must not be reported in use without ss"
   ensure
     ENV["PATH"] = original_path
     server&.close
