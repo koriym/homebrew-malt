@@ -122,6 +122,7 @@ class BaseServiceTest < Minitest::Test
   end
 
   def test_linux_port_check_falls_back_to_connecting_when_ss_is_missing
+    skip "ss fallback is only used on Linux" unless RUBY_PLATFORM.include?("linux")
     require "socket"
     empty_bin = Dir.mktmpdir
     original_path = ENV["PATH"]
