@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Defaults
+- Default PHP is now 8.6 (was 8.4) and default MySQL is 8.4 LTS (was 8.0, which Homebrew has deprecated). Projects that pin `php@x.y` / `mysql@x.y` in `malt.json` are unaffected.
+
+### Installation
+- Declare `uses_from_macos "ruby"` in the formula. `bin/malt` is a Ruby script, so on Linux (no system Ruby) `malt` failed with `env: 'ruby': No such file or directory`. macOS keeps using the system Ruby.
+
 ## 1.0.0beta12
 
 ### Upgrade Path

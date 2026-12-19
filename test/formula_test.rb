@@ -21,6 +21,11 @@ class FormulaTest < Minitest::Test
     refute_includes @formula, "Tap.fetch"
   end
 
+  def test_formula_declares_ruby_dependency
+    # bin/malt has a `#!/usr/bin/env ruby` shebang; Linux has no system ruby
+    assert_includes @formula, 'uses_from_macos "ruby"'
+  end
+
   def test_formula_post_install_includes_create_step
     assert_includes @formula, "malt install"
     assert_includes @formula, "malt create"

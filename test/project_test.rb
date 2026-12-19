@@ -105,7 +105,7 @@ class ProjectTest < Minitest::Test
     assert status.success?, stderr
     refute_includes stdout, "undefined method"
     assert_includes stdout, "[Installing] xdebug"
-    assert_equal ["xdebug@8.4"], brew_install_calls
+    assert_equal ["xdebug@8.6"], brew_install_calls
   end
 
   def test_install_deps_tries_php_extension_formula_candidates_until_success

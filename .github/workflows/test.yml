@@ -33,7 +33,7 @@ jobs:
           ruby-version: "3.3"
 
       - name: Install PHP
-        run: brew install php@8.4
+        run: brew install php@8.6
 
       - name: Integration test (PHP only)
         run: |
@@ -48,7 +48,7 @@ jobs:
           cat > malt.json << 'EOF'
           {
             "project_name": "integration-test",
-            "dependencies": ["php@8.4"],
+            "dependencies": ["php@8.6"],
             "ports": {
               "php": [9000]
             },

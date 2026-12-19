@@ -30,7 +30,7 @@ Config generation happens in two phases:
 ### Key Implementation Details
 
 - `HOMEBREW_PREFIX` is resolved once at load time: `ENV["HOMEBREW_PREFIX"] || \`brew --prefix\`.chomp`
-- MySQL version is read from `dependencies` via `config.mysql_version` (defaults to `8.0`). PHP version likewise via `config.php_version` (defaults to `8.4`).
+- MySQL version is read from `dependencies` via `config.mysql_version` (defaults to `8.4`). PHP version likewise via `config.php_version` (defaults to `8.6`).
 - PHP extension `.so` paths are resolved by `resolve_extension_path`: tries `{ext}@{php_version}`, `php{ext}@{php_version}`, `php-{ext}@{php_version}` under `HOMEBREW_PREFIX/opt/`.
 - Port-in-use check: `lsof` on macOS, `ss` on Linux.
 - Status/kill are pid-file based, not port based: each service exposes `running?(config, port, index)` (pid file + process identity via `ps`). `malt status` reports `running` / `stopped` / `external process on port` (foreign process holding the port).
