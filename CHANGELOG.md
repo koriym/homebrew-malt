@@ -8,6 +8,9 @@
 ### Installation
 - Declare `uses_from_macos "ruby"` in the formula. `bin/malt` is a Ruby script, so on Linux (no system Ruby) `malt` failed with `env: 'ruby': No such file or directory`. macOS keeps using the system Ruby.
 
+### Documentation
+- Stop recommending `pecl install`: PECL is deprecated in favour of PIE. The Dockerfile example in the `malt` skill now installs redis/apcu/xdebug with `pie install`, and `phpcomplete` is described as installing PHP extensions rather than PECL packages. malt itself never called PECL; extensions are installed through Homebrew.
+
 ## 1.0.0beta12
 
 ### Upgrade Path

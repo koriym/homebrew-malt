@@ -359,7 +359,7 @@ Dockerfile, Docker Compose, .env, GitHub Actions, Kubernetes, Terraform (AWS), A
 | `nginx` | Deployment + Ingress | ALB | `nginx` + systemd |
 | `memcached` | Deployment + Service | ElastiCache Memcached | `memcached` + systemd |
 | ports | Service `ports` | Security Group ingress | listen config |
-| php_extensions | custom image | ECS image build | `pecl install` tasks |
+| php_extensions | custom image | ECS image build | `pie install` tasks |
 
 ### Dockerfile
 
@@ -367,9 +367,15 @@ Generate a Dockerfile from `malt.json`. Typically one Dockerfile per service (us
 
 ```dockerfile
 FROM php:8.4-fpm
-RUN docker-php-ext-install pdo_mysql \
-    && pecl install redis apcu xdebug \
-    && docker-php-ext-enable redis apcu xdebug
+RUN docker-php-ext-install pdo_mysql
+# PECL is deprecated (and `pecl` is absent from the php:8.6 images): install
+# non-bundled extensions with PIE. PIE enables them itself under Docker's PHP image.
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    apt-get update \
+    && apt-get install -y --no-install-recommends git unzip autoconf automake libtool m4 make gcc \
+    && pie install phpredis/phpredis apcu/apcu xdebug/xdebug \
+    && apt-get purge -y --auto-remove git unzip autoconf automake libtool m4 \
+    && rm -rf /var/lib/apt/lists/*
 COPY . /var/www/html
 WORKDIR /var/www/html
 EXPOSE 9000
