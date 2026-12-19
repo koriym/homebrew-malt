@@ -22,6 +22,13 @@ This command will install the specified PHP versions, Xdebug, and the additional
 
 On Intel Macs, see [INSTALL_INTEL_MAC.md](INSTALL_INTEL_MAC.md) (long source builds, and a known `php@7.4` link error on older Command Line Tools).
 
+## Linux and WSL2
+
+PHP Complete also works with [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), including Ubuntu on WSL2. The prefix is `/home/linuxbrew/.linuxbrew` instead of `/opt/homebrew`.
+
+- Make sure `brew shellenv` is evaluated in `~/.bashrc` (e.g. `eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"`).
+- When an IDE such as PhpStorm asks for a PHP executable, give it the real file under `Cellar` (e.g. `/home/linuxbrew/.linuxbrew/Cellar/php@8.5/<version>/bin/php`), not the symlink in `bin/`.
+
 ## Customization
 
 You can customize the PHP versions and extensions installed by PHP Complete by modifying the formula file.
@@ -46,24 +53,25 @@ To switch between different PHP versions without using additional tools or modif
 
 #### Step 1: Edit Shell Initialization File
 
-Add the following aliases to your shell's initialization file:
+Add the following aliases to your shell's initialization file, after the line that runs `brew shellenv` (it sets `HOMEBREW_PREFIX`, so the aliases work on Apple Silicon, Intel Macs and Linux):
 
 ```shell
 # ~/.bashrc or ~/.zshrc
 
 # PHP version switcher aliases
-alias php56='export PATH="/opt/homebrew/opt/php@5.6/bin:$PATH" && export PATH="/opt/homebrew/opt/php@5.6/sbin:$PATH"'
-alias php70='export PATH="/opt/homebrew/opt/php@7.0/bin:$PATH" && export PATH="/opt/homebrew/opt/php@7.0/sbin:$PATH"'
-alias php71='export PATH="/opt/homebrew/opt/php@7.1/bin:$PATH" && export PATH="/opt/homebrew/opt/php@7.1/sbin:$PATH"'
-alias php72='export PATH="/opt/homebrew/opt/php@7.2/bin:$PATH" && export PATH="/opt/homebrew/opt/php@7.2/sbin:$PATH"'
-alias php73='export PATH="/opt/homebrew/opt/php@7.3/bin:$PATH" && export PATH="/opt/homebrew/opt/php@7.3/sbin:$PATH"'
-alias php74='export PATH="/opt/homebrew/opt/php@7.4/bin:$PATH" && export PATH="/opt/homebrew/opt/php@7.4/sbin:$PATH"'
-alias php80='export PATH="/opt/homebrew/opt/php@8.0/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.0/sbin:$PATH"'
-alias php81='export PATH="/opt/homebrew/opt/php@8.1/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.1/sbin:$PATH"'
-alias php82='export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.2/sbin:$PATH"'
-alias php83='export PATH="/opt/homebrew/opt/php@8.3/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.3/sbin:$PATH"'
-alias php84='export PATH="/opt/homebrew/opt/php@8.4/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.4/sbin:$PATH"'
-alias php85='export PATH="/opt/homebrew/opt/php@8.5/bin:$PATH" && export PATH="/opt/homebrew/opt/php@8.5/sbin:$PATH"'
+alias php56='export PATH="$HOMEBREW_PREFIX/opt/php@5.6/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@5.6/sbin:$PATH"'
+alias php70='export PATH="$HOMEBREW_PREFIX/opt/php@7.0/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@7.0/sbin:$PATH"'
+alias php71='export PATH="$HOMEBREW_PREFIX/opt/php@7.1/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@7.1/sbin:$PATH"'
+alias php72='export PATH="$HOMEBREW_PREFIX/opt/php@7.2/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@7.2/sbin:$PATH"'
+alias php73='export PATH="$HOMEBREW_PREFIX/opt/php@7.3/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@7.3/sbin:$PATH"'
+alias php74='export PATH="$HOMEBREW_PREFIX/opt/php@7.4/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@7.4/sbin:$PATH"'
+alias php80='export PATH="$HOMEBREW_PREFIX/opt/php@8.0/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.0/sbin:$PATH"'
+alias php81='export PATH="$HOMEBREW_PREFIX/opt/php@8.1/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.1/sbin:$PATH"'
+alias php82='export PATH="$HOMEBREW_PREFIX/opt/php@8.2/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.2/sbin:$PATH"'
+alias php83='export PATH="$HOMEBREW_PREFIX/opt/php@8.3/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.3/sbin:$PATH"'
+alias php84='export PATH="$HOMEBREW_PREFIX/opt/php@8.4/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.4/sbin:$PATH"'
+alias php85='export PATH="$HOMEBREW_PREFIX/opt/php@8.5/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.5/sbin:$PATH"'
+alias php86='export PATH="$HOMEBREW_PREFIX/opt/php@8.6/bin:$PATH" && export PATH="$HOMEBREW_PREFIX/opt/php@8.6/sbin:$PATH"'
 ```
 
 #### Step 2: Reload Shell
