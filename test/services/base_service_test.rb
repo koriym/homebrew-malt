@@ -123,20 +123,23 @@ class BaseServiceTest < Minitest::Test
 
   def test_linux_port_check_falls_back_to_connecting_when_ss_is_missing
     skip "ss fallback is only used on Linux" unless RUBY_PLATFORM.include?("linux")
+
     require "socket"
-    empty_bin = Dir.mktmpdir
     original_path = ENV["PATH"]
+    empty_bin = Dir.mktmpdir
     server = TCPServer.new("127.0.0.1", 0)
     port = server.addr[1]
-    ENV["PATH"] = empty_bin
+    begin
+      ENV["PATH"] = empty_bin
 
-    assert Malt::BaseService.linux_port_in_use?(port), "listening port must be reported in use without ss"
-    server.close
-    refute Malt::BaseService.linux_port_in_use?(port), "free port must not be reported in use without ss"
-  ensure
-    ENV["PATH"] = original_path
-    server&.close
-    FileUtils.remove_entry(empty_bin) if empty_bin
+      assert Malt::BaseService.linux_port_in_use?(port), "listening port must be reported in use without ss"
+      server.close
+      refute Malt::BaseService.linux_port_in_use?(port), "free port must not be reported in use without ss"
+    ensure
+      ENV["PATH"] = original_path
+      server.close unless server.closed?
+      FileUtils.remove_entry(empty_bin)
+    end
   end
 
   def test_port_in_use_returns_boolean
