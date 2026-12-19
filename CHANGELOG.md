@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0beta13
 
 ### Defaults
 - Default PHP is now 8.6 (was 8.4) and default MySQL is 8.4 LTS (was 8.0, which Homebrew has deprecated). Projects that pin `php@x.y` / `mysql@x.y` in `malt.json` are unaffected.
