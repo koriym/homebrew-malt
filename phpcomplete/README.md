@@ -1,6 +1,6 @@
 # PHP Complete
 
-PHP Complete is a Homebrew formula that allows you to install multiple versions of PHP, along with Xdebug and other popular PECL packages. It simplifies the process of setting up a comprehensive PHP development environment.
+PHP Complete is a Homebrew formula that allows you to install multiple versions of PHP, along with Xdebug and other popular PHP extensions. It simplifies the process of setting up a comprehensive PHP development environment.
 
 ## Features
 
@@ -18,7 +18,7 @@ PHP Complete is a Homebrew formula that allows you to install multiple versions 
 brew install koriym/malt/phpcomplete
 ```
 
-This command will install the specified PHP versions, Xdebug, and the additional PECL packages defined in the formula.
+This command will install the specified PHP versions, Xdebug, and the additional PHP extensions defined in the formula.
 
 On Intel Macs, see [INSTALL_INTEL_MAC.md](INSTALL_INTEL_MAC.md) (long source builds, and a known `php@7.4` link error on older Command Line Tools).
 
