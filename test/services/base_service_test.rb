@@ -110,6 +110,17 @@ class BaseServiceTest < Minitest::Test
     assert File.exist?(File.join(@conf_dir, "keep.conf"))
   end
 
+  def test_port_in_use_is_false_for_a_free_port_and_true_for_a_listening_one
+    require "socket"
+    server = TCPServer.new("127.0.0.1", 0)
+    port = server.addr[1]
+    assert Malt::BaseService.port_in_use?(port), "listening port must be reported in use"
+    server.close
+    refute Malt::BaseService.port_in_use?(port), "free port must not be reported in use"
+  ensure
+    server&.close
+  end
+
   def test_port_in_use_returns_boolean
     result = @service.port_in_use?(99999)
 

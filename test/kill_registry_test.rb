@@ -321,7 +321,8 @@ class KillRegistryTest < Minitest::Test
 
     bin = File.join(@temp_dir, "ps-only-bin")
     FileUtils.mkdir_p(bin)
-    File.symlink(`command -v ps`.chomp, File.join(bin, "ps"))
+    ps_path = ENV.fetch("PATH").split(File::PATH_SEPARATOR).map { |dir| File.join(dir, "ps") }.find { |path| File.executable?(path) }
+    File.symlink(ps_path, File.join(bin, "ps"))
     out, = with_path(bin) { capture_io { Malt::ServiceManager.send(:kill_services) } }
 
     assert_includes out, "Forcible termination of services completed."
@@ -451,12 +452,12 @@ class KillRegistryTest < Minitest::Test
     end
 
     config = Malt::Config.new(File.join(@temp_dir, "malt.json"))
-    out, = Malt::RedisService.stub(:new, fake) do
-      capture_io { Malt::ServiceManager.send(:show_status, config) }.first
-    end
+    Malt::RedisService.define_singleton_method(:new) { |*_args, **_opts| fake }
+    out, = capture_io { Malt::ServiceManager.send(:show_status, config) }
 
     assert_includes out, "Redis (port #{port}): running"
   ensure
+    Malt::RedisService.singleton_class.send(:remove_method, :new) if Malt::RedisService.singleton_class.method_defined?(:new, false)
     server.close
   end
 

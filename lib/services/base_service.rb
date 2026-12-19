@@ -133,7 +133,8 @@ module Malt
       if RUBY_PLATFORM =~ /darwin/
         system("lsof", "-i", ":#{port}", "-sTCP:LISTEN", out: File::NULL, err: File::NULL)
       else
-        system("ss", "-tlnH", "sport", "=", ":#{port}", out: File::NULL, err: File::NULL)
+        # `ss` exits 0 even when nothing matches, so judge by its output instead.
+        !IO.popen(["ss", "-tlnH", "sport", "=", ":#{port}"], err: File::NULL, &:read).to_s.strip.empty?
       end
     end
 

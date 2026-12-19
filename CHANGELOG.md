@@ -11,6 +11,10 @@
 ### Documentation
 - Stop recommending `pecl install`: PECL is deprecated in favour of PIE. The Dockerfile example in the `malt` skill now installs redis/apcu/xdebug with `pie install`, and `phpcomplete` is described as installing PHP extensions rather than PECL packages. malt itself never called PECL; extensions are installed through Homebrew.
 
+### Fixes
+- Fix `port_in_use?` on Linux: `ss` exits 0 even when nothing matches, so every port was reported as in use and `malt start` failed with "Port N is already in use". The check now looks at `ss` output. macOS (`lsof`) was not affected.
+- Make the test suite pass on Linux: do not rely on the `command` shell builtin as an executable, drop `minitest/mock` `stub` (moved out of minitest 6), and skip the zsh test when zsh is missing.
+
 ## 1.0.0beta12
 
 ### Upgrade Path
