@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "socket"
 require "fileutils"
 require "json"
 require "digest"
@@ -133,7 +134,23 @@ module Malt
       if RUBY_PLATFORM =~ /darwin/
         system("lsof", "-i", ":#{port}", "-sTCP:LISTEN", out: File::NULL, err: File::NULL)
       else
-        system("ss", "-tlnH", "sport", "=", ":#{port}", out: File::NULL, err: File::NULL)
+        linux_port_in_use?(port)
+      end
+    end
+
+    def self.linux_port_in_use?(port)
+      # `ss` exits 0 even when nothing matches, so judge by its output instead.
+      !IO.popen(["ss", "-tlnH", "sport", "=", ":#{port}"], err: File::NULL, &:read).to_s.strip.empty?
+    rescue SystemCallError
+      # `ss` (iproute2) is not installed: ask the port itself instead of assuming it is free.
+      port_accepts_connections?(port)
+    end
+
+    def self.port_accepts_connections?(port)
+      %w[127.0.0.1 ::1].any? do |host|
+        Socket.tcp(host, port, connect_timeout: 0.5) { true }
+      rescue SystemCallError, SocketError
+        false
       end
     end
 

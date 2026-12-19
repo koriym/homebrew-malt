@@ -20,6 +20,8 @@ class ProjectTest < Minitest::Test
   end
 
   def test_env_script_is_sourceable_with_space_in_project_path
+    skip "zsh is not installed" unless system("zsh", "--version", out: File::NULL, err: File::NULL)
+
     config_path = File.join(@temp_dir, "malt.json")
     File.write(config_path, JSON.generate({
       "project_name" => "space_test",
